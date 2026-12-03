@@ -1,7 +1,11 @@
 package io.github.gorg666.puretv.ui
 
+import android.app.Activity
+import android.content.BroadcastReceiver
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -9,7 +13,6 @@ import android.view.KeyEvent
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import android.app.Activity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import io.github.gorg666.puretv.PureTvApp
@@ -22,8 +25,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * HOME launcher surface (Lite path for &lt;2 GB). Clock ticks only while resumed (60s).
- * No continuous redraw / animation loops while idle. Reload skipped if recently loaded.
+ * HOME launcher surface (Lite). Clock ticks only while resumed (60s).
+ * App list reloads on every resume and on package add/remove/change — no idle redraw loop.
  */
 class HomeActivity : Activity() {
     private lateinit var appsRepo: AppRepository
@@ -34,18 +37,31 @@ class HomeActivity : Activity() {
     private lateinit var clockView: TextView
     private lateinit var sectionFavorites: View
     private lateinit var sectionInputs: View
+    private lateinit var gridFavorites: RecyclerView
+    private lateinit var gridApps: RecyclerView
+    private lateinit var gridInputs: RecyclerView
 
     private val handler = Handler(Looper.getMainLooper())
     private val clockFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
     private var clockRunning = false
-    private var lastReloadMs = 0L
-    private var forceReload = true
+    private var packageReceiverRegistered = false
+
+    companion object {
+        private const val GRID_COLS = 5
+    }
 
     private val clockTick = object : Runnable {
         override fun run() {
             if (!clockRunning) return
             clockView.text = clockFormat.format(Date())
             handler.postDelayed(this, 60_000L)
+        }
+    }
+
+    private val packageReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            // Install / uninstall / enable / update — refresh on next resume or immediately if visible
+            reload()
         }
     }
 
@@ -72,27 +88,65 @@ class HomeActivity : Activity() {
         appsAdapter = AppsAdapter(::onAppClick, ::onAppLongClick, resolve)
         inputsAdapter = AppsAdapter(::onAppClick, { false }, resolve)
 
-        bindGrid(R.id.grid_favorites, favoritesAdapter)
-        bindGrid(R.id.grid_apps, appsAdapter)
-        bindGrid(R.id.grid_inputs, inputsAdapter)
+        gridFavorites = bindGrid(R.id.grid_favorites, favoritesAdapter)
+        gridApps = bindGrid(R.id.grid_apps, appsAdapter)
+        gridInputs = bindGrid(R.id.grid_inputs, inputsAdapter)
     }
 
-    private fun bindGrid(id: Int, adapter: AppsAdapter) {
+    private fun bindGrid(id: Int, adapter: AppsAdapter): RecyclerView {
         val rv = findViewById<RecyclerView>(id)
-        rv.layoutManager = GridLayoutManager(this, 5)
+        rv.layoutManager = GridLayoutManager(this, GRID_COLS)
         rv.adapter = adapter
-        rv.itemAnimator = null // avoid idle jank from item animations
-        rv.setHasFixedSize(true)
+        rv.itemAnimator = null
+        // Nested RV inside ScrollView: must size height to all rows or only the first row shows.
+        rv.setHasFixedSize(false)
+        rv.isNestedScrollingEnabled = false
+        return rv
+    }
+
+    /** Expand grid height so every app tile is reachable via D-pad / ScrollView. */
+    private fun expandGridHeight(rv: RecyclerView, count: Int) {
+        val cols = GRID_COLS
+        val rows = if (count <= 0) 0 else (count + cols - 1) / cols
+        val tile = resources.getDimensionPixelSize(R.dimen.tile_size)
+        val gap = resources.getDimensionPixelSize(R.dimen.tile_gap)
+        // tile height ≈ icon+label+padding; use generous row pitch for 2-line labels
+        val rowPitch = tile + gap * 2 + (resources.displayMetrics.density * 28).toInt()
+        val lp = rv.layoutParams
+        lp.height = if (rows == 0) 0 else rows * rowPitch
+        rv.layoutParams = lp
+        rv.requestLayout()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (!packageReceiverRegistered) {
+            val filter = IntentFilter().apply {
+                addAction(Intent.ACTION_PACKAGE_ADDED)
+                addAction(Intent.ACTION_PACKAGE_REMOVED)
+                addAction(Intent.ACTION_PACKAGE_CHANGED)
+                addAction(Intent.ACTION_PACKAGE_REPLACED)
+                addDataScheme("package")
+            }
+            registerReceiver(packageReceiver, filter)
+            packageReceiverRegistered = true
+        }
+    }
+
+    override fun onStop() {
+        if (packageReceiverRegistered) {
+            try {
+                unregisterReceiver(packageReceiver)
+            } catch (_: Exception) {
+            }
+            packageReceiverRegistered = false
+        }
+        super.onStop()
     }
 
     override fun onResume() {
         super.onResume()
-        val now = System.currentTimeMillis()
-        if (forceReload || now - lastReloadMs > 30_000L) {
-            reload()
-            lastReloadMs = now
-            forceReload = false
-        }
+        reload()
         clockRunning = true
         clockTick.run()
     }
@@ -108,10 +162,13 @@ class HomeActivity : Activity() {
         val (favs, rest) = appsRepo.favoritesFirst(all)
         favoritesAdapter.submit(favs)
         sectionFavorites.visibility = if (favs.isEmpty()) View.GONE else View.VISIBLE
+        expandGridHeight(gridFavorites, favs.size)
         appsAdapter.submit(rest)
+        expandGridHeight(gridApps, rest.size)
         val inputs = hdmiRepo.inputs()
         inputsAdapter.submit(inputs)
         sectionInputs.visibility = if (inputs.isEmpty()) View.GONE else View.VISIBLE
+        expandGridHeight(gridInputs, inputs.size)
     }
 
     private fun onAppClick(entry: AppEntry) {
@@ -134,26 +191,30 @@ class HomeActivity : Activity() {
             if (added) R.string.favorite_added else R.string.favorite_removed,
             Toast.LENGTH_SHORT
         ).show()
-        forceReload = true
         reload()
-        lastReloadMs = System.currentTimeMillis()
-        forceReload = false
         return true
     }
 
     private fun launchApp(entry: AppEntry) {
-        try {
-            val intent = Intent(Intent.ACTION_MAIN)
-                .setComponent(ComponentName(entry.packageName, entry.activityName))
-                .addCategory(Intent.CATEGORY_LAUNCHER)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            startActivity(intent)
-        } catch (_: Exception) {
-            val launch = packageManager.getLeanbackLaunchIntentForPackage(entry.packageName)
-                ?: packageManager.getLaunchIntentForPackage(entry.packageName)
-            if (launch != null) startActivity(launch) else {
-                Toast.makeText(this, R.string.launch_failed, Toast.LENGTH_SHORT).show()
+        val component = ComponentName(entry.packageName, entry.activityName)
+        val attempts = listOf(
+            Intent(Intent.ACTION_MAIN).setComponent(component).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER),
+            Intent(Intent.ACTION_MAIN).setComponent(component).addCategory(Intent.CATEGORY_LAUNCHER),
+            Intent(Intent.ACTION_MAIN).setComponent(component)
+        )
+        for (intent in attempts) {
+            try {
+                startActivity(intent)
+                return
+            } catch (_: Exception) {
             }
+        }
+        val launch = packageManager.getLeanbackLaunchIntentForPackage(entry.packageName)
+            ?: packageManager.getLaunchIntentForPackage(entry.packageName)
+        if (launch != null) {
+            startActivity(launch)
+        } else {
+            Toast.makeText(this, R.string.launch_failed, Toast.LENGTH_SHORT).show()
         }
     }
 

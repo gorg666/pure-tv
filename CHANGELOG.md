@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.3.1 — 2026-12-03
+
+**Critical hotfix — app visibility on Android 11**
+
+- Declare manifest `<queries>` for `MAIN` + `LEANBACK_LAUNCHER` / `LAUNCHER`
+- Add `QUERY_ALL_PACKAGES` for OEM Android 11 launchers (HKC lakeside)
+- Do not filter on `ActivityInfo.exported` (API 31+ field; false on API 30 hid user apps)
+- Expand nested app grids so the full list is reachable via D-pad / scroll
+- Reload app list on resume and on package add/remove/change
+- Prefer leanback launch intents; apps section above inputs
+
+Verified on DEXP lakeside: YouTube, Twitch, v2RayTun and other sideloaded apps visible and launchable.
+
 ## v0.3.0 — 2026-12-03
 
 **Pure TV v0.3.0 — Lite (m7332 / &lt;2 GB)**

@@ -33,23 +33,17 @@ jobs:
           body: |
             **Pure TV** — Less bloat. More speed.
 
-            ### v0.3.0 Lite
-            Low-RAM launcher path for MediaTek m7332 / &lt;2 GB Google TV sets.
-            Verified remote on HKC lakeside (DEXP sibling identity).
+            ### v0.3.1
+            Critical Android 11 app-visibility hotfix (`<queries>` + QUERY_ALL_PACKAGES).
+            Restores YouTube / Twitch / sideloaded apps on HKC lakeside and similar API 30 sets.
 
             ### Artifacts
-            - `artifacts/pure-tv-launcher-0.3.0.apk`
-            - Acceptance JSON for DEXP lakeside
-            - Profile: `profiles/dexp/hkc-lakeside-m7332.yaml` (fingerprint-gated)
-
-            Short benches only; no multi-day soak claim. Do not auto-apply to all DEXP units.
+            - `artifacts/pure-tv-launcher-0.3.1.apk`
           files: |
-            artifacts/pure-tv-launcher-0.3.0.apk
-            artifacts/pure-tv-launcher-0.3.0.apk.sha256
+            artifacts/pure-tv-launcher-0.3.1.apk
+            artifacts/pure-tv-launcher-0.3.1.apk.sha256
             engine/dist/*
             benchmarks/results/acceptance-0.3.0-dexp-lakeside.json
-            benchmarks/results/acceptance-0.2.0-dexp-lakeside.json
-            benchmarks/results/acceptance-0.1.0.json
           fail_on_unmatched_files: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

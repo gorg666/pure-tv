@@ -11,6 +11,24 @@
         android:name="android.hardware.wifi"
         android:required="false" />
 
+    <!-- Launcher needs full package visibility on some OEM Android 11 builds (HKC/m7332). -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!--
+      Android 11+ package visibility: without these queries,
+      queryIntentActivities only returns a tiny system subset — user apps vanish from HOME.
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
     <application
         android:name=".PureTvApp"
         android:allowBackup="true"
