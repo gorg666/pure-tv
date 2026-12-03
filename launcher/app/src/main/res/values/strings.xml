@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pure TV</string>
+    <string name="brand">Pure TV</string>
+    <string name="tagline">Less bloat. More speed.</string>
+    <string name="section_favorites">Favorites</string>
+    <string name="section_apps">Apps</string>
+    <string name="section_inputs">Inputs</string>
+    <string name="settings">Shortcuts</string>
+    <string name="reorder">Reorder favorites</string>
+    <string name="favorite_added">Added to favorites</string>
+    <string name="favorite_removed">Removed from favorites</string>
+    <string name="launch_failed">Unable to open app</string>
+    <string name="hdmi_open_failed">Unable to open input</string>
+    <string name="order_saved">Favorite order saved</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="reorder_hint">Focus a tile, then hold and move left or right</string>
+    <string name="system_settings">System settings</string>
+    <string name="network_settings">Network</string>
+    <string name="display_settings">Display</string>
+    <string name="apps_settings">Apps</string>
+    <string name="date_settings">Date &amp; time</string>
+    <string name="back">Back</string>
+    <string name="shortcuts_title">System shortcuts</string>
+</resources>

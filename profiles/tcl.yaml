@@ -1,0 +1,10 @@
+id: tcl-tv
+status: planned
+manufacturer: TCL
+model_series: Android TV / Google TV TCL models
+notes:
+  - Experimental stub for community contributions.
+protected_packages: []
+disable_candidates:
+  safe: []
+  extreme: []

@@ -1,0 +1,70 @@
+id: sony-bravia-vh2-pa
+status: verified
+manufacturer: Sony
+model_series: BRAVIA 4K VH2 (Asia-Pacific builds)
+notes:
+  - Validated against BRAVIA_VH2_PA class devices (e.g. KD-75X86J) running Android TV 12 / Google TV stack.
+  - Extreme tier disables the stock Google TV launcher package; install and verify a replacement launcher before applying extreme.
+  - Changes are user-level disables (pm disable-user) and are reversed via recovery snapshots.
+  - Does not change background process limits or infer app freezer state from empty settings values.
+protected_packages:
+  - com.sony.dtv.tvx
+  - com.google.android.gms
+  - com.google.android.gsf
+  - com.android.systemui
+  - com.android.settings
+  - com.android.tv.settings
+  - com.google.android.apps.mediashell
+  - com.netflix.ninja
+disable_candidates:
+  safe:
+    - android.autoinstalls.config.sony.bravia
+    - com.sony.dtv.accessibility.tutorial
+    - com.sony.dtv.b2b.hotelmode
+    - com.sony.dtv.b2b.rs232csupport
+    - com.sony.dtv.customersupport
+    - com.sony.dtv.demosupport
+    - com.sony.dtv.demosystemsupport
+    - com.sony.dtv.ecodashboard
+    - com.sony.dtv.gestureapp
+    - com.sony.dtv.helpguidecontents
+    - com.sony.dtv.lastaccess
+    - com.sony.dtv.livingfit
+    - com.sony.dtv.multiscreendemo
+    - com.sony.dtv.promos
+    - com.sony.dtv.smarthelp
+    - com.sony.dtv.sonyselect
+    - com.sony.dtv.sonytab
+    - com.qterics.da.product
+  extreme:
+    - com.apple.atve.sony.appletv
+    - com.google.android.apps.tv.dreamx
+    - com.google.android.apps.tv.launcherx
+    - com.google.android.feedback
+    - com.google.android.katniss
+    - com.google.android.partnersetup
+    - com.google.android.play.games
+    - com.google.android.tts
+    - com.google.android.tungsten.setupwraith
+    - com.google.android.videos
+    - com.google.android.youtube.tvmusic
+    - com.netflix.partner.ncm
+    - com.sony.dtv.airplayapp
+    - com.sony.dtv.assistantadapter
+    - com.sony.dtv.da.service
+    - com.sony.dtv.homekit
+    - com.sony.dtv.launcherxcustomizer
+    - com.sony.dtv.notificationcenter
+    - com.sony.dtv.osat.music
+    - com.sony.dtv.seeds.auth
+    - com.sony.dtv.seeds.iot
+    - com.sony.dtv.seeds.iot.remotestart
+    - com.sony.dtv.usercontext
+    - com.sony.dtv.voicesearch
+    - com.sony.huey.dlna.module
+    - com.sony.huey.dlna.renderersettings
+    - com.sonyericsson.dlna
+    - com.vewd.core.integration.dia
+    - com.vewd.core.service
+    - tv.samba.ssm
+    - tv.samba.ssm.ui

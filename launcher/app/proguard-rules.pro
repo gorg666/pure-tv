@@ -1,0 +1,2 @@
+-keep class io.github.gorg666.puretv.** { *; }
+-dontwarn javax.annotation.**

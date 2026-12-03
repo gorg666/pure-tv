@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Test and build wheel
+        env:
+          PYTHONPATH: engine
+        run: |
+          pip install "PyYAML>=6" "pytest>=7" build
+          pytest tests -q
+          cd engine && python -m build
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Pure TV ${{ github.ref_name }} — Public Preview
+          body: |
+            **Pure TV** — Less bloat. More speed.
+
+            Independent Smart TV toolkit: native launcher (`io.github.gorg666.puretv`),
+            optimization engine, recovery tools, and Sony BRAVIA VH2 profile.
+
+            ### Artifacts
+            - `artifacts/pure-tv-launcher-0.1.0.apk` — signed launcher (sideload)
+            - SHA-256 checksum beside the APK
+            - Engine wheel under `engine/dist/`
+            - Acceptance benchmark JSON
+
+            Short acceptance benches only; no completed 6-hour endurance claim.
+          files: |
+            artifacts/pure-tv-launcher-0.1.0.apk
+            artifacts/pure-tv-launcher-0.1.0.apk.sha256
+            engine/dist/*
+            benchmarks/results/acceptance-0.1.0.json
+          fail_on_unmatched_files: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

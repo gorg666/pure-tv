@@ -1,0 +1,14 @@
+id: generic-android-tv
+status: experimental
+manufacturer: unknown
+model_series: AOSP / operator Android TV
+notes:
+  - Minimal shared-safe suggestions only; many builds differ.
+protected_packages:
+  - com.android.systemui
+  - com.android.settings
+  - com.google.android.gms
+disable_candidates:
+  safe:
+    - com.google.android.feedback
+  extreme: []

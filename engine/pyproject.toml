@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "puretv"
+version = "0.1.0"
+description = "Lightweight Smart TV optimization toolkit"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "gorg666" }]
+dependencies = [
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "ruff>=0.4",
+]
+
+[project.scripts]
+puretv = "puretv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["puretv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

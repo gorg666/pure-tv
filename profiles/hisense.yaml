@@ -1,0 +1,10 @@
+id: hisense-tv
+status: planned
+manufacturer: Hisense
+model_series: VIDAA / Android TV hybrid units
+notes:
+  - Not validated in v0.1 — confirm OEM package prefixes on device.
+protected_packages: []
+disable_candidates:
+  safe: []
+  extreme: []

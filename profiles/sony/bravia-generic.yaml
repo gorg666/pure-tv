@@ -1,0 +1,19 @@
+id: sony-bravia-generic
+status: experimental
+manufacturer: Sony
+model_series: BRAVIA (unspecified chipset)
+notes:
+  - Broad Sony BRAVIA template — verify package names on your firmware before applying.
+  - Prefer the VH2 profile when ro.product.device matches BRAVIA_VH2*.
+protected_packages:
+  - com.sony.dtv.tvx
+  - com.google.android.gms
+  - com.android.systemui
+  - com.android.settings
+disable_candidates:
+  safe:
+    - com.sony.dtv.promos
+    - com.sony.dtv.demosupport
+    - com.sony.dtv.helpguidecontents
+    - com.sony.dtv.smarthelp
+  extreme: []

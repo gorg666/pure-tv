@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Pure TV — Less bloat. More speed.">
+  <rect width="1280" height="640" fill="#1a1d21"/>
+  <rect x="0" y="560" width="1280" height="8" fill="#3EE0B0"/>
+  <text x="120" y="280" font-family="system-ui,Segoe UI,sans-serif" font-size="96" font-weight="700" fill="#ffffff">Pure TV</text>
+  <text x="120" y="360" font-family="system-ui,Segoe UI,sans-serif" font-size="40" fill="#3EE0B0">Less bloat. More speed.</text>
+  <text x="120" y="430" font-family="system-ui,Segoe UI,sans-serif" font-size="28" fill="#ffffff" opacity="0.8">Smart TV optimization · reversible debloat · benchmarks</text>
+  <rect x="980" y="160" width="180" height="320" rx="16" fill="none" stroke="#3EE0B0" stroke-width="4"/>
+  <rect x="1010" y="200" width="24" height="120" fill="#3EE0B0"/>
+  <rect x="1046" y="240" width="24" height="80" fill="#3EE0B0" opacity="0.7"/>
+  <rect x="1082" y="220" width="24" height="100" fill="#3EE0B0" opacity="0.85"/>
+</svg>

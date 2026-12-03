@@ -1,0 +1,10 @@
+id: philips-tv
+status: planned
+manufacturer: Philips
+model_series: Android TV Philips / TP Vision
+notes:
+  - Planned profile; hardware ranges differ widely.
+protected_packages: []
+disable_candidates:
+  safe: []
+  extreme: []

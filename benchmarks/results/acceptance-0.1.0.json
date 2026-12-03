@@ -1,0 +1,71 @@
+{
+  "device": "Sony KD-75X86J / BRAVIA_VH2_PA",
+  "launcher": "io.github.gorg666.puretv",
+  "version": "0.1.0",
+  "animation_scale": 0.5,
+  "home_ms": {
+    "samples": [
+      106,
+      69,
+      87,
+      87,
+      86,
+      81,
+      74,
+      88
+    ],
+    "nonzero_samples": [
+      106,
+      69,
+      87,
+      87,
+      86,
+      81,
+      74,
+      88
+    ],
+    "median": 86.5,
+    "p95": 88
+  },
+  "launcher_pss_kb": 31602,
+  "mem_available_kb": 1376400,
+  "idle_15s_total_frames": 0,
+  "youtube_cold_ms": 541,
+  "youtube_warm_ms": 338,
+  "note": "Short acceptance bench after independent Pure TV install. Prior experimental 6h endurance was aborted (~23m) and is not claimed here.",
+  "home_cold_ms": {
+    "samples": [
+      614,
+      618,
+      628,
+      631,
+      645
+    ],
+    "median": 628,
+    "p95": 631
+  },
+  "home_warm_ms": {
+    "samples": [
+      106,
+      69,
+      87,
+      87,
+      86,
+      81,
+      74,
+      88
+    ],
+    "nonzero_samples": [
+      106,
+      69,
+      87,
+      87,
+      86,
+      81,
+      74,
+      88
+    ],
+    "median": 86.5,
+    "p95": 88
+  }
+}

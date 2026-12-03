@@ -1,0 +1,15 @@
+id: generic-google-tv
+status: experimental
+manufacturer: unknown
+model_series: Google TV (GMS ATV)
+notes:
+  - Conservative list — disabling launcher packages requires a tested replacement home app.
+protected_packages:
+  - com.google.android.gms
+  - com.android.systemui
+  - com.android.settings
+disable_candidates:
+  safe:
+    - com.google.android.partnersetup
+    - com.google.android.feedback
+  extreme: []

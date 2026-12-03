@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pure TV</string>
+    <string name="brand">Pure TV</string>
+    <string name="tagline">Меньше мусора. Больше скорости.</string>
+    <string name="section_favorites">Избранное</string>
+    <string name="section_apps">Приложения</string>
+    <string name="section_inputs">Входы</string>
+    <string name="settings">Ярлыки</string>
+    <string name="reorder">Порядок избранного</string>
+    <string name="favorite_added">Добавлено в избранное</string>
+    <string name="favorite_removed">Удалено из избранного</string>
+    <string name="launch_failed">Не удалось открыть приложение</string>
+    <string name="hdmi_open_failed">Не удалось открыть вход</string>
+    <string name="order_saved">Порядок сохранён</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="reorder_hint">Выберите плитку и перемещайте влево или вправо</string>
+    <string name="system_settings">Системные настройки</string>
+    <string name="network_settings">Сеть</string>
+    <string name="display_settings">Экран</string>
+    <string name="apps_settings">Приложения</string>
+    <string name="date_settings">Дата и время</string>
+    <string name="back">Назад</string>
+    <string name="shortcuts_title">Системные ярлыки</string>
+</resources>

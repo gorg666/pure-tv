@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install "PyYAML>=6" "pytest>=7" "ruff>=0.4" build
+      - name: Ruff lint
+        run: ruff check engine/puretv tests benchmarks recovery
+      - name: Compile
+        run: python -m compileall engine benchmarks recovery tests
+      - name: Pytest
+        env:
+          PYTHONPATH: engine
+        run: pytest tests -q
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grep for private key markers
+        run: |
+          ! grep -RInE "BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY" --exclude-dir=.git .

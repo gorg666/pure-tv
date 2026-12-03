@@ -1,0 +1,10 @@
+id: xiaomi-tv
+status: planned
+manufacturer: Xiaomi
+model_series: Mi TV / Patchwall variants
+notes:
+  - Placeholder profile — collect pm list packages before contributing candidates.
+protected_packages: []
+disable_candidates:
+  safe: []
+  extreme: []

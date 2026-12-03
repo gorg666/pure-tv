@@ -1,0 +1,10 @@
+id: yandex-yaos
+status: planned
+manufacturer: Yandex
+model_series: Yandex TV (YAOS)
+notes:
+  - Package inventory not yet curated for this repo release.
+protected_packages: []
+disable_candidates:
+  safe: []
+  extreme: []

@@ -1,0 +1,44 @@
+# Secrets and signing
+*.jks
+*.keystore
+.env
+.env.*
+local.properties
+
+# Build artifacts
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Android / launcher workdirs
+launcher/**/build/
+!assets/**/*.apk
+
+# Local backups (may contain device serials)
+backups/
+**/snapshot-*.json
+
+# OS
+.DS_Store
+Thumbs.db
+.secrets/
+*.jks
+local.properties
+launcher/local.properties
+
+# Accidental local site-packages / Android app sandbox paths
+com.gathin.tvhome/
+**/Library/Python/
+**/site-packages/
+
+# APKs: only curated release artifacts are tracked
+*.apk
+!artifacts/*.apk
+dist/
