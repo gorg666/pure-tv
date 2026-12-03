@@ -1,0 +1,120 @@
+# Pure TV — DEXP / HKC lakeside (MediaTek m7332)
+# Independent profile derived from on-device inventory + measurement.
+# Do NOT apply Sony BRAVIA VH2 package lists to this device.
+
+schema_version: 1
+id: dexp-hkc-lakeside-m7332
+vendor: dexp
+odm: hkc
+product_family: google-tv
+status: verified_partial
+# verified_partial = remote session applied batch1; multi-day soak not done
+
+identity:
+  retail_examples:
+    - DEXP 65UHG2 (same ODM identity family)
+  reported:
+    manufacturer: HKC
+    brand: HKC
+    model: 4K PA Google TV
+    product: HKC_4K_GTV_PA
+    device: lakeside
+    board: lakeside
+    platform: m7332
+    hardware: m7332
+    oem_key: ATV00104325HKCPAN1XK1101
+  observed_on_session:
+    android_release: "11"
+    sdk: 30
+    build_display: RTM9.241015.166
+    kernel: 4.19.116++
+    mem_total_kb: 1770568
+    data_partition_mb: ~4096
+    panel_wm: 1920x1080@320dpi
+    verified_boot: green
+    bootloader_locked: true
+
+detection:
+  all_of:
+    - prop: ro.product.device
+      equals: lakeside
+    - prop: ro.board.platform
+      equals: m7332
+    - prop: ro.product.manufacturer
+      regex: "(?i)hkc"
+
+notes:
+  - Same ODM family as published DEXP 65UHG2 lakeside sets; firmware generation may be Android 11 or 14 — always inventory before apply.
+  - Bootloader locked / AVB green: custom firmware and root are research-only until a proven remote recovery path exists.
+  - Wi-Fi must remain owned by android.uid.system before touching setupwraith; this profile does not disable setupwraith while it owns the active network.
+  - KEEP: com.hkc.globalkey, com.mediatek.tvinput, com.mediatek.tv.service, com.mediatek.wwtv.tvcenter, com.mediatek.autopair, com.dolby.android.audio.service, com.android.vending, GMS essentials, ADB/network stack.
+  - Current HOME on the measured unit was me.efesser.flauncher — do not force Pure TV Launcher; treat launcher choice as optional after benches.
+  - Dominant RAM consumers observed: YouTube, FLauncher, GMS, Katniss, mediashell, user VPN (v2raytun). Storage pressure on /data was the first bottleneck.
+
+protected_packages:
+  - com.android.shell
+  - com.android.settings
+  - com.android.systemui
+  - com.android.networkstack
+  - com.android.networkstack.tethering
+  - com.android.providers.settings
+  - com.android.providers.media
+  - com.android.bluetooth
+  - com.android.vending
+  - com.google.android.gms
+  - com.google.android.gsf
+  - com.google.android.packageinstaller
+  - com.google.android.apps.mediashell
+  - com.hkc.globalkey
+  - com.mediatek.tvinput
+  - com.mediatek.tv.service
+  - com.mediatek.wwtv.tvcenter
+  - com.mediatek.autopair
+  - com.dolby.android.audio.service
+  - com.mediatek.android.leanbacklauncher.partnercustomizer
+
+# Batch A — measured on Android 11 lakeside unit (factory / hotel / help / light telemetry)
+safe_disable_candidates:
+  - com.cvte.tv.hkcfac
+  - com.at.factory.factorymanager
+  - com.at.factory.androidtvaidlservice
+  - mediatek.factorymenu.ui
+  - com.cvte.tv.at
+  - com.cvte.tv.hotel
+  - com.hkc.tv.hkc_help
+  - com.mstar.android.tv.disclaimercustomization
+  - com.google.android.feedback
+  - com.google.android.partnersetup
+  - com.google.android.youtube.tvmusic
+
+# Optional later (inventory + owner intent required)
+extreme_disable_candidates:
+  - fusion.android.tv.demo
+  - fusion.android.tv.demo2
+  - tv.anoki.acr.anokiacroptin
+  - com.mediatek.androidbox
+  - com.android.tv.feedbackconsent
+  - com.google.android.apps.tv.launcherx  # only after alternate HOME proven + setupwraith policy satisfied
+
+launcher:
+  recommended: keep_current_if_stable
+  alternatives:
+    - me.efesser.flauncher
+    - io.github.gorg666.puretv
+  replace_home: manual_after_recovery_snapshot
+  never_disable_without_replacement:
+    - com.google.android.apps.tv.launcherx
+    - com.google.android.tungsten.setupwraith
+
+art:
+  enabled: false
+  note: Optional speed-profile only after storage headroom >15% free.
+
+measured_delta_session_2026_12_03:
+  mem_available_kb:
+    before: 565508
+    after_batch_a: 946352
+  data_use_percent:
+    before: 90
+    after_batch_a: 80
+  notes: Cache trim + force-stop YouTube contributed alongside disables. ADB and HOME remained intact.

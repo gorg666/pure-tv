@@ -1,0 +1,46 @@
+# Pure TV — DEXP Smart TV (generic)
+# Status: experimental / pending first authenticated ADB inventory
+# Do NOT reuse Sony BRAVIA VH2 package lists on DEXP.
+
+schema_version: 1
+id: dexp-generic
+vendor: dexp
+product_family: smart-tv
+status: experimental
+verified_devices: []
+
+notes:
+  - Profile created for remote optimization pipeline; fill package tiers after ADB inventory.
+  - Possible stacks: Android TV, Google TV, or Yandex YaOS — detect before applying.
+  - Never disable ADB, network stack, or package installer during remote sessions.
+
+detection:
+  manufacturer_regex: "(?i)dexp"
+  model_regex: "(?i)dexp|f[0-9]{2}|u[0-9]{2}|h[0-9]{2}"
+  # Prefer runtime getprop over filename assumptions.
+
+protected_packages:
+  - com.android.shell
+  - com.android.settings
+  - com.android.systemui
+  - com.android.providers.settings
+  - com.android.providers.media
+  - com.android.bluetooth
+  - com.android.networkstack
+  - com.android.networkstack.tethering
+  - com.android.wifi
+  - com.google.android.gms
+  - com.google.android.gsf
+  - com.google.android.packageinstaller
+  - com.android.vending
+
+safe_disable_candidates: []
+extreme_disable_candidates: []
+
+launcher:
+  recommended: io.github.gorg666.puretv
+  replace_home: manual_after_recovery_snapshot
+
+art:
+  enabled: false
+  note: Enable only after baseline benches and confirmed storage headroom.
