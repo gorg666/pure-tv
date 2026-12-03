@@ -8,10 +8,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import io.github.gorg666.puretv.R
 import io.github.gorg666.puretv.data.AppEntry
+import io.github.gorg666.puretv.data.AppRepository
 
 class AppsAdapter(
     private val onClick: (AppEntry) -> Unit,
-    private val onLongClick: (AppEntry) -> Boolean
+    private val onLongClick: (AppEntry) -> Boolean,
+    private val iconResolver: ((AppEntry) -> android.graphics.drawable.Drawable?)? = null
 ) : RecyclerView.Adapter<AppsAdapter.Holder>() {
 
     private val items = ArrayList<AppEntry>()
@@ -30,7 +32,9 @@ class AppsAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val item = items[position]
         holder.label.text = item.label
-        holder.icon.setImageDrawable(item.icon)
+        val icon = iconResolver?.invoke(item) ?: item.icon
+        if (icon != null) holder.icon.setImageDrawable(icon)
+        else holder.icon.setImageDrawable(null)
         holder.itemView.setOnClickListener { onClick(item) }
         holder.itemView.setOnLongClickListener { onLongClick(item) }
         holder.itemView.isFocusable = true

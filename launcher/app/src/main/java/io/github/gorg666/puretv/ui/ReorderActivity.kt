@@ -3,7 +3,7 @@ package io.github.gorg666.puretv.ui
 import android.os.Bundle
 import android.widget.Button
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import android.app.Activity
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -12,7 +12,7 @@ import io.github.gorg666.puretv.R
 import io.github.gorg666.puretv.data.AppEntry
 import io.github.gorg666.puretv.data.AppRepository
 
-class ReorderActivity : AppCompatActivity() {
+class ReorderActivity : Activity() {
     private val items = ArrayList<AppEntry>()
     private lateinit var adapter: AppsAdapter
 

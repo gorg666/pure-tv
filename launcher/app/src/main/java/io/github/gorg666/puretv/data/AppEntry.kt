@@ -7,8 +7,9 @@ data class AppEntry(
     val activityName: String,
     val label: String,
     val lastUpdateTime: Long,
-    var icon: Drawable? = null,
+    /** Nullable until bound — keeps HOME PSS low on &lt;2 GB devices */
+    @Volatile var icon: Drawable? = null,
     val kind: Kind = Kind.APP
 ) {
-    enum class Kind { APP, HDMI, SYSTEM }
+    enum class Kind { APP, SYSTEM, HDMI }
 }

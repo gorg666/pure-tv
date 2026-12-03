@@ -61,20 +61,19 @@ Profiles are **not** auto-applied across OEMs.
 | Storage free | ~5.7% | ~33% |
 | Idle frames / 15 s | — | 0 |
 
-### Pure TV v0.2.0 — DEXP / HKC lakeside (remote)
+### Pure TV v0.3.0 Lite — DEXP / HKC lakeside (remote, settled)
 
 | Metric | Result |
 |--------|--------|
-| HOME warm median | **~116 ms** (post-YT ~84.5 ms) |
-| HOME cold | ~486 ms |
-| Launcher PSS | ~37 MB |
-| MemAvailable | ~680–900 MB |
-| `/data` free | ~24% |
-| YouTube cold | ~1776 ms |
-| Shootout | Pure TV over FLauncher (PSS/cold) |
+| HOME warm median (20×) | **70 ms** |
+| HOME cold | ~414 ms |
+| Launcher PSS | **~20.3 MB** |
+| MemAvailable | ~900–1010 MB |
+| APK | ~388 KB (R8) |
+| `/data` free | ~23% (user apps retained) |
 
-Full numbers: [`benchmarks/results/acceptance-0.2.0-dexp-lakeside.json`](benchmarks/results/acceptance-0.2.0-dexp-lakeside.json).  
-Profile: [`profiles/dexp/hkc-lakeside-m7332.yaml`](profiles/dexp/hkc-lakeside-m7332.yaml) — match device props/fingerprint; **not** applied to every DEXP.
+Full numbers: [`benchmarks/results/acceptance-0.3.0-dexp-lakeside.json`](benchmarks/results/acceptance-0.3.0-dexp-lakeside.json).  
+Profile: [`profiles/dexp/hkc-lakeside-m7332.yaml`](profiles/dexp/hkc-lakeside-m7332.yaml) — match props/fingerprint; **not** applied to every DEXP.
 
 ### Pure TV v0.1.0 acceptance (Sony VH2, short bench)
 

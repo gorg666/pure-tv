@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
+import android.graphics.drawable.Drawable
 import io.github.gorg666.puretv.PureTvApp
 
 class AppRepository(private val context: Context) {
@@ -33,21 +34,43 @@ class AppRepository(private val context: Context) {
             } catch (_: Exception) {
                 0L
             }
-            val cached = app.iconCache.load(pkg, update)
-            val icon = cached ?: ri.loadIcon(pm)
-            if (cached == null) {
-                app.iconCache.saveAsync(pkg, update, icon)
-            }
+            // Defer icon decode to bind time (Lite memory path)
             entries += AppEntry(
                 packageName = pkg,
                 activityName = ri.activityInfo.name,
                 label = label,
                 lastUpdateTime = update,
-                icon = icon,
+                icon = null,
                 kind = AppEntry.Kind.APP
             )
         }
         return entries.sortedBy { it.label.lowercase() }
+    }
+
+    fun resolveIcon(entry: AppEntry): Drawable? {
+        entry.icon?.let { return it }
+        val cached = app.iconCache.load(entry.packageName, entry.lastUpdateTime)
+        if (cached != null) {
+            entry.icon = cached
+            return cached
+        }
+        return try {
+            val riIcon = pm.getActivityIcon(
+                android.content.ComponentName(entry.packageName, entry.activityName)
+            )
+            app.iconCache.saveAsync(entry.packageName, entry.lastUpdateTime, riIcon)
+            entry.icon = riIcon
+            riIcon
+        } catch (_: Exception) {
+            try {
+                pm.getApplicationIcon(entry.packageName).also {
+                    app.iconCache.saveAsync(entry.packageName, entry.lastUpdateTime, it)
+                    entry.icon = it
+                }
+            } catch (_: Exception) {
+                null
+            }
+        }
     }
 
     fun favoritesFirst(all: List<AppEntry>): Pair<List<AppEntry>, List<AppEntry>> {

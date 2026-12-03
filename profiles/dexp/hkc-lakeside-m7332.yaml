@@ -1,7 +1,6 @@
 # Pure TV — DEXP / HKC lakeside (MediaTek m7332)
-# Independent profile from on-device inventory + measurement (Ultimate 13).
-# Do NOT apply Sony BRAVIA VH2 package lists to this device.
-# Do NOT auto-apply to every retail DEXP — match detection props + fingerprint first.
+# Ultimate 14 measured profile. Match detection + fingerprint before apply.
+# Do NOT apply Sony VH2 lists. Do NOT auto-apply to every DEXP retail unit.
 
 schema_version: 1
 id: dexp-hkc-lakeside-m7332
@@ -9,11 +8,11 @@ vendor: dexp
 odm: hkc
 product_family: google-tv
 status: verified_remote
-# verified_remote = remote ADB session with measured gains; multi-day soak not done
+# verified_remote = measured remote session (Ultimate 13+14); multi-day soak not done
 
 identity:
   retail_examples:
-    - DEXP 65UHG2 (same ODM identity family; may ship Android 14 builds)
+    - DEXP 65UHG2 (same ODM identity; may ship Android 14)
   reported:
     manufacturer: HKC
     brand: HKC
@@ -28,6 +27,7 @@ identity:
     android_release: "11"
     sdk: 30
     build_display: RTM9.241015.166
+    bootloader: "01.01.250303"
     fingerprint_suffix: HKC/HKC_4K_GTV_PA/lakeside:11/RTM9.241015.166/
     kernel: 4.19.116++
     mem_total_kb: 1770568
@@ -45,15 +45,16 @@ detection:
   recommend_fingerprint_prefix: "HKC/HKC_4K_GTV_PA/lakeside:"
 
 notes:
-  - Inventory before apply. Android 11 and Android 14 lakeside builds share ODM identity but differ in packages.
-  - Bootloader locked: no flash/root in this profile.
+  - Inventory before apply. Android 11 vs 14 lakeside builds differ in packages.
+  - After any Play update / reboot: re-disable launcherx + setupwraith (they can return).
   - Wi-Fi must be owned by android.uid.system before disabling setupwraith.
-  - KEEP: com.hkc.globalkey, MediaTek tvinput/tv.service/tvcenter/autopair, Dolby audio, GMS/vending, mediashell, ADB/network stack.
-  - v2raytun and other user apps are never disabled by this profile.
-  - Katniss left enabled (Assistant / search RSS cost accepted).
-  - cached_apps_freezer setting can be set to enabled; ActivityManager use_freezer may remain false until reboot.
-  - zRAM present (~512 MB swap); zram-svc may show stopped while /dev/block/zram0 is active.
-  - ART default filters already speed-profile on measured unit.
+  - KEEP: com.hkc.globalkey, MediaTek tvinput/tv.service/tvcenter/autopair, Dolby, GMS/vending/mediashell/YouTube, ADB/network.
+  - Chosen Google mode B: Katniss + softmedia.receiver.lite + dreams.basic disabled; GMS kept.
+  - Google-Free (disable GMS) raises RAM but breaks Play/DRM — not recommended as default.
+  - cached_apps_freezer setting=enabled but ActivityManager use_freezer stayed false after reboot on RTM9.241015.166 (cgroup freezer node exists; feature inactive).
+  - zRAM ~512 MB active; LMKD running; CPU governor ondemand.
+  - Storage ~23% free on 4 GB /data without deleting user apps — 30–40% needs user-data tradeoffs.
+  - v2raytun measured/kept; prefer router-side VPN if available.
 
 protected_packages:
   - com.android.shell
@@ -69,18 +70,17 @@ protected_packages:
   - com.google.android.gsf
   - com.google.android.packageinstaller
   - com.google.android.apps.mediashell
-  - com.google.android.katniss
+  - com.google.android.youtube.tv
+  - com.google.android.webview
   - com.hkc.globalkey
   - com.mediatek.tvinput
   - com.mediatek.tv.service
   - com.mediatek.wwtv.tvcenter
   - com.mediatek.autopair
   - com.dolby.android.audio.service
-  - com.mediatek.android.leanbacklauncher.partnercustomizer
   - com.android.captiveportallogin
 
 safe_disable_candidates:
-  # Batch A — factory / hotel / help / light telemetry
   - com.cvte.tv.hkcfac
   - com.at.factory.factorymanager
   - com.at.factory.androidtvaidlservice
@@ -92,49 +92,27 @@ safe_disable_candidates:
   - com.google.android.feedback
   - com.google.android.partnersetup
   - com.google.android.youtube.tvmusic
-  # Batch B — unused Google TV UI / tests / demos (only after alternate HOME owns HOME)
   - com.google.android.apps.tv.dreamx
   - com.talents.serialporttest
   - com.android.printspooler
   - com.google.android.syncadapters.calendar
   - com.example.bt_pair_tips
   - com.mediatek.android.boot.appsplashscreen
-  - fusion.android.tv.demo
-  - fusion.android.tv.demo2
+  - com.android.dreams.basic
 
 extreme_disable_candidates:
   - com.google.android.apps.tv.launcherx
   - com.google.android.tungsten.setupwraith
-  # Optional later (owner feature tradeoffs):
-  # - com.google.android.katniss
-  # - com.android.adservices.api
+  - com.google.android.katniss
+  - com.softmedia.receiver.lite
+  # Optional / owner tradeoffs (NOT default):
+  # - com.google.android.gms / com.android.vending  # Google-Free C — breaks store/DRM
 
 launcher:
   recommended: io.github.gorg666.puretv
   fallback: me.efesser.flauncher
   replace_home: after_disable_launcherx_and_setupwraith
-  shootout_on_device_android11:
-    puretv:
-      pss_kb: 39309
-      warm_median_ms: 143.5
-      cold_ms: 638
-      idle_frames_10s: 0
-    flauncher:
-      pss_kb: 183146
-      warm_median_ms: 68.5
-      cold_ms: 4842
-      idle_frames_10s: 0
-    decision: Pure TV chosen for RAM + cold start on 1.7GB m7332; FLauncher kept installed as recovery HOME.
-
-storage:
-  tactics:
-    - pm trim-caches
-    - pm clear --cache-only on large apps (not user data)
-    - pm clear on disabled stock UI packages
-    - cmd package uninstall-system-updates for disabled launcherx/dreamx/setupwraith
-  avoid:
-    - deleting user app data / Google account state
-    - uninstalling GMS/Play Store updates
+  lite_notes: "v0.3.0 Lite — no AppCompat, R8 minify, RGB_565/WEBP icon cache ≤96px, lazy icons, resume reload debounce"
 
 art:
   enabled: true
@@ -143,15 +121,11 @@ art:
     - io.github.gorg666.puretv
     - com.google.android.youtube.tv
 
-measured_remote_session:
-  data_use_percent:
-    start: 90
-    after_ultimate13: 76
-  data_free_percent_approx: 24
-  mem_available_kb:
-    early: ~550000
-    after_batches: ~680000-950000
-  final_home: io.github.gorg666.puretv/.ui.HomeActivity
-  final_launcher_pss_kb: ~37235
-  final_home_warm_median_ms: 116
-  final_home_cold_ms: 486
+measured_ultimate14_settled:
+  home_warm_median_ms: 70
+  home_cold_ms: 414
+  launcher_pss_kb: 20752
+  mem_available_kb: ~921000
+  mem_available_kb_post_reboot_peak: ~1013000
+  data_free_percent_approx: 23
+  apk_size_bytes: ~388000

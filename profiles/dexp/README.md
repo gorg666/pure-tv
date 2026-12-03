@@ -4,7 +4,7 @@ These profiles are **device-family specific**. They are not derived from Sony BR
 
 | Profile | Status | Notes |
 |---------|--------|-------|
-| `hkc-lakeside-m7332.yaml` | verified_remote | MediaTek m7332 · `lakeside` · HKC_4K_GTV_PA (DEXP retail siblings exist) |
+| `hkc-lakeside-m7332.yaml` | verified_remote | MediaTek m7332 · `lakeside` · HKC_4K_GTV_PA · Ultimate 14 Lite (v0.3.0) |
 | `generic.yaml` | experimental | Placeholder until props match a known family |
 
 ## Engineering notes

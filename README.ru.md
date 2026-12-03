@@ -45,7 +45,7 @@ python3 -m puretv.cli "$PURETV_TARGET" dry-run --profile profiles/sony/bravia-vh
 
 Ориентиры экспериментальной конфигурации на KD-75X86J: HOME ~210→58 ms, PSS лаунчера ~107→28 MB, MemAvailable ~758→~1300 MB, свободное место ~5.7→~33%, 0 кадров за 15 с в простое.
 
-Приёмка **Pure TV v0.2.0** (DEXP lakeside, удалённо): HOME warm median ~116 ms (после YouTube ~84.5 ms), cold ~486 ms, PSS ~37 MB, MemAvailable ~680–900 MB, `/data` ~24% свободно. Профиль: `profiles/dexp/hkc-lakeside-m7332.yaml` — только при совпадении props/fingerprint. Подробности: `benchmarks/results/acceptance-0.2.0-dexp-lakeside.json`.
+Приёмка **Pure TV v0.3.0 Lite** (DEXP lakeside, settled 20×): HOME warm median **70 ms**, cold ~414 ms, PSS **~20.3 MB**, MemAvailable ~900–1010 MB, APK ~388 KB. Профиль: `profiles/dexp/hkc-lakeside-m7332.yaml` — только при совпадении props/fingerprint. Подробности: `benchmarks/results/acceptance-0.3.0-dexp-lakeside.json`.
 
 Приёмка **Pure TV v0.1.0** (Sony VH2, короткий бенч): HOME warm median/p95 **86.5/88 ms**, cold ~628 ms, PSS ~31 MB, MemAvailable ~1.35 GB, idle frames **0**, YouTube cold/warm ~541/~338 ms. Подробности: `benchmarks/results/acceptance-0.1.0.json`.
 

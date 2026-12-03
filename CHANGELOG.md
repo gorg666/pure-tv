@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.3.0 — 2026-12-03
+
+**Pure TV v0.3.0 — Lite (m7332 / &lt;2 GB)**
+
+- Pure TV Lite launcher path: drop AppCompat/ConstraintLayout, R8 minify+shrink, lazy icons, RGB_565/WEBP ≤96px cache, resume reload debounce
+- DEXP lakeside profile updated from Ultimate 14 (Google-B: Katniss/softmedia/dreams off; GMS kept)
+- Freezer documented: setting can be enabled but AM `use_freezer` stayed false on RTM9.241015.166 after reboot
+- Acceptance: `benchmarks/results/acceptance-0.3.0-dexp-lakeside.json`
+
+Settled DEXP remote (20×, VPN RTT excluded): HOME warm median **70 ms**, cold **414 ms**, launcher PSS **~20.3 MB**, MemAvailable ~900–1010 MB, APK ~388 KB.
+
 ## v0.2.0 — 2026-12-03
 
 **Pure TV v0.2.0 — DEXP / HKC lakeside**

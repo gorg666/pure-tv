@@ -9,7 +9,7 @@ import android.view.KeyEvent
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import android.app.Activity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import io.github.gorg666.puretv.PureTvApp
@@ -22,10 +22,10 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * HOME launcher surface. Clock ticks only while resumed (60s).
- * No continuous redraw / animation loops while idle.
+ * HOME launcher surface (Lite path for &lt;2 GB). Clock ticks only while resumed (60s).
+ * No continuous redraw / animation loops while idle. Reload skipped if recently loaded.
  */
-class HomeActivity : AppCompatActivity() {
+class HomeActivity : Activity() {
     private lateinit var appsRepo: AppRepository
     private lateinit var hdmiRepo: HdmiRepository
     private lateinit var favoritesAdapter: AppsAdapter
@@ -38,6 +38,8 @@ class HomeActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private val clockFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
     private var clockRunning = false
+    private var lastReloadMs = 0L
+    private var forceReload = true
 
     private val clockTick = object : Runnable {
         override fun run() {
@@ -65,9 +67,10 @@ class HomeActivity : AppCompatActivity() {
         sectionFavorites = findViewById(R.id.section_favorites)
         sectionInputs = findViewById(R.id.section_inputs)
 
-        favoritesAdapter = AppsAdapter(::onAppClick, ::onAppLongClick)
-        appsAdapter = AppsAdapter(::onAppClick, ::onAppLongClick)
-        inputsAdapter = AppsAdapter(::onAppClick) { false }
+        val resolve = appsRepo::resolveIcon
+        favoritesAdapter = AppsAdapter(::onAppClick, ::onAppLongClick, resolve)
+        appsAdapter = AppsAdapter(::onAppClick, ::onAppLongClick, resolve)
+        inputsAdapter = AppsAdapter(::onAppClick, { false }, resolve)
 
         bindGrid(R.id.grid_favorites, favoritesAdapter)
         bindGrid(R.id.grid_apps, appsAdapter)
@@ -84,7 +87,12 @@ class HomeActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        reload()
+        val now = System.currentTimeMillis()
+        if (forceReload || now - lastReloadMs > 30_000L) {
+            reload()
+            lastReloadMs = now
+            forceReload = false
+        }
         clockRunning = true
         clockTick.run()
     }
@@ -126,7 +134,10 @@ class HomeActivity : AppCompatActivity() {
             if (added) R.string.favorite_added else R.string.favorite_removed,
             Toast.LENGTH_SHORT
         ).show()
+        forceReload = true
         reload()
+        lastReloadMs = System.currentTimeMillis()
+        forceReload = false
         return true
     }
 

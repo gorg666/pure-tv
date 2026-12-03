@@ -1,0 +1,67 @@
+{
+  "device": "DEXP / HKC_4K_GTV_PA / lakeside / m7332",
+  "android": "11",
+  "build_display": "RTM9.241015.166",
+  "bootloader": "01.01.250303",
+  "verified_boot": "green",
+  "launcher": "io.github.gorg666.puretv",
+  "launcher_version_on_device": "0.3.0",
+  "profile": "profiles/dexp/hkc-lakeside-m7332.yaml",
+  "session": "ultimate14",
+  "config": "Google-B (katniss+softmedia+dreams disabled; GMS/vending/YouTube/mediashell kept)",
+  "note": "On-device am start -W only (OpenVPN RTT excluded). DEXP_ULTIMATE_BASELINE saved before session. Freezer setting enabled but AM use_freezer=false after reboot (cgroup freezer present; OEM feature inactive). Storage ~23% free \u2014 30\u201340% not reachable without deleting user apps or GMS updates. Google-Free C raised MemAvailable ~1041 MB but breaks Play/GMS; restored to B.",
+  "home_warm_ms_settled": {
+    "samples": [
+      79,
+      84,
+      77,
+      65,
+      59,
+      70,
+      78,
+      70,
+      61,
+      66,
+      76,
+      66,
+      63,
+      72,
+      75,
+      62,
+      74,
+      70,
+      63,
+      66
+    ],
+    "n": 20,
+    "median": 70.0,
+    "mean": 69.8,
+    "min": 59,
+    "max": 84
+  },
+  "home_cold_ms_settled": 414,
+  "launcher_pss_kb_settled": 20752,
+  "mem_available_kb_settled": 921384,
+  "mem_available_kb_post_reboot_peak": 1012628,
+  "data_use_percent": 77,
+  "data_free_percent_approx": 23,
+  "youtube_cold_ms": 1306,
+  "cached_apps_freezer_setting": "enabled",
+  "activity_manager_use_freezer": false,
+  "zram_disksize_bytes": 524288000,
+  "v2raytun": {
+    "version": "5.27.84",
+    "kept": true,
+    "note": "No active VPN service during final measure; do not permanently stop"
+  },
+  "google_configs": {
+    "A_baseline_ultimate13": "GMS+Katniss+softmedia on",
+    "B_chosen": "GMS on; Katniss+softmedia+dreams off",
+    "C_google_free_rejected": "GMS/vending/mediashell off; MemAvailable~1041MB; YouTube/DRM/store compromised; restored"
+  },
+  "firmware_research": {
+    "sibling": "DEXP 65UHG2 lakeside m7332 often ships Android 14 \u2014 do not flash those images on Android 11 unit",
+    "board_refs": "CV9632H-A50 / m7332_eu peers; USB upgrade naming OEM-specific; AVB green locked",
+    "root": "No verified consumer unlock for this fingerprint; flash/root deferred"
+  }
+}

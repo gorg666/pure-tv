@@ -33,23 +33,23 @@ jobs:
           body: |
             **Pure TV** — Less bloat. More speed.
 
-            Independent Smart TV toolkit: native launcher (`io.github.gorg666.puretv`),
-            optimization engine, recovery tools, Sony BRAVIA VH2 + DEXP/HKC lakeside profiles.
+            ### v0.3.0 Lite
+            Low-RAM launcher path for MediaTek m7332 / &lt;2 GB Google TV sets.
+            Verified remote on HKC lakeside (DEXP sibling identity).
 
             ### Artifacts
-            - `artifacts/pure-tv-launcher-0.2.0.apk` — signed launcher (sideload)
-            - SHA-256 checksum beside the APK
-            - Engine wheel under `engine/dist/`
-            - Acceptance benchmark JSON (Sony VH2 + DEXP lakeside)
+            - `artifacts/pure-tv-launcher-0.3.0.apk`
+            - Acceptance JSON for DEXP lakeside
+            - Profile: `profiles/dexp/hkc-lakeside-m7332.yaml` (fingerprint-gated)
 
-            Short acceptance benches only; no completed multi-day soak claim.
-            DEXP profile requires prop/fingerprint match — do not auto-apply to all DEXP units.
+            Short benches only; no multi-day soak claim. Do not auto-apply to all DEXP units.
           files: |
-            artifacts/pure-tv-launcher-0.2.0.apk
-            artifacts/pure-tv-launcher-0.2.0.apk.sha256
+            artifacts/pure-tv-launcher-0.3.0.apk
+            artifacts/pure-tv-launcher-0.3.0.apk.sha256
             engine/dist/*
-            benchmarks/results/acceptance-0.1.0.json
+            benchmarks/results/acceptance-0.3.0-dexp-lakeside.json
             benchmarks/results/acceptance-0.2.0-dexp-lakeside.json
+            benchmarks/results/acceptance-0.1.0.json
           fail_on_unmatched_files: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
