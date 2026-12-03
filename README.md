@@ -11,7 +11,7 @@ An independent, lightweight Smart TV optimization toolkit with a native launcher
 - **Pure TV Launcher** (`io.github.gorg666.puretv`) — native Android TV HOME, D-pad navigation, favorites, reorder, HDMI inputs, system shortcuts, EN/RU, disk icon cache, no idle redraw loop, no ads/analytics/network requirement
 - **Engine** — ADB discover, inventory, dry-run / apply disable plans, healthcheck
 - **Recovery** — configuration snapshots and staged rollback
-- **Profiles** — verified Sony BRAVIA VH2; other OEMs marked planned/experimental
+- **Profiles** — verified Sony BRAVIA VH2 and DEXP/HKC lakeside m7332; other OEMs planned/experimental
 - **Benchmarks** — RAM/PSS, HOME, cold/warm starts, median/p95, JSON/HTML export
 
 ## Screenshot
@@ -41,7 +41,9 @@ Windows installer script is provided as **untested**.
 | Device | Status |
 |--------|--------|
 | Sony KD-75X86J · BRAVIA_VH2_PA · MT5895 · Android 12 | **Verified** |
+| DEXP / HKC lakeside · m7332 · HKC_4K_GTV_PA · Android 11 | **Verified (remote)** |
 | Other Sony BRAVIA | Experimental |
+| Other DEXP (non-matching fingerprint) | Inventory first — do not auto-apply |
 | Yandex YaOS, Xiaomi, TCL, Hisense, Philips | Planned |
 | Generic Android TV / Google TV | Planned |
 
@@ -59,7 +61,22 @@ Profiles are **not** auto-applied across OEMs.
 | Storage free | ~5.7% | ~33% |
 | Idle frames / 15 s | — | 0 |
 
-### Pure TV v0.1.0 acceptance (independent APK, short bench)
+### Pure TV v0.2.0 — DEXP / HKC lakeside (remote)
+
+| Metric | Result |
+|--------|--------|
+| HOME warm median | **~116 ms** (post-YT ~84.5 ms) |
+| HOME cold | ~486 ms |
+| Launcher PSS | ~37 MB |
+| MemAvailable | ~680–900 MB |
+| `/data` free | ~24% |
+| YouTube cold | ~1776 ms |
+| Shootout | Pure TV over FLauncher (PSS/cold) |
+
+Full numbers: [`benchmarks/results/acceptance-0.2.0-dexp-lakeside.json`](benchmarks/results/acceptance-0.2.0-dexp-lakeside.json).  
+Profile: [`profiles/dexp/hkc-lakeside-m7332.yaml`](profiles/dexp/hkc-lakeside-m7332.yaml) — match device props/fingerprint; **not** applied to every DEXP.
+
+### Pure TV v0.1.0 acceptance (Sony VH2, short bench)
 
 | Metric | Result |
 |--------|--------|

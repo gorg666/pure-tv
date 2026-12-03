@@ -42,3 +42,9 @@ com.gathin.tvhome/
 *.apk
 !artifacts/*.apk
 dist/
+.tools/
+.secrets/
+launcher/.gradle/
+**/build/
+!artifacts/*.apk
+io.github.gorg666.puretv/

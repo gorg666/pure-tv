@@ -1,0 +1,54 @@
+{
+  "device": "DEXP / HKC_4K_GTV_PA / lakeside / m7332",
+  "android": "11",
+  "build_display": "RTM9.241015.166",
+  "launcher": "io.github.gorg666.puretv",
+  "launcher_version_on_device": "0.2.0",
+  "profile": "profiles/dexp/hkc-lakeside-m7332.yaml",
+  "session": "ultimate13",
+  "animation_scale": 0.5,
+  "note": "On-device am start -W totals only (OpenVPN RTT excluded). FLauncher kept installed as fallback HOME. v2raytun measured, not disabled. Multi-day soak not claimed. Storage ~24% free without deleting user apps/GMS account data.",
+  "home_warm_ms": {
+    "samples": [128, 120, 104, 113, 111, 119],
+    "median": 116.0,
+    "p95": 120
+  },
+  "home_warm_post_yt_ms": {
+    "samples": [82, 86, 90, 82, 83, 87],
+    "median": 84.5,
+    "p95": 87
+  },
+  "home_cold_ms": 486,
+  "launcher_pss_kb": 37235,
+  "mem_available_kb": 679544,
+  "mem_available_kb_later": 899624,
+  "data_use_percent": 76,
+  "data_free_percent_approx": 24,
+  "youtube_cold_ms": 1776,
+  "youtube_warm_ms": null,
+  "youtube_warm_note": "ShellActivity bring-to-front returns TotalTime 0; MainActivity not exported",
+  "v2raytun_pss_kb": 40972,
+  "gms_pss_kb": 107484,
+  "cached_apps_freezer_setting": "enabled",
+  "activity_manager_use_freezer": false,
+  "zram_disksize_bytes": 524288000,
+  "art_bg_dexopt": "speed-profile",
+  "idle_jank": {
+    "puretv_10s_frames": 0,
+    "puretv_10s_janky": 0,
+    "flauncher_10s_frames": 0
+  },
+  "launcher_shootout": {
+    "puretv": {
+      "pss_kb": 39309,
+      "warm_median_ms": 143.5,
+      "cold_ms": 638
+    },
+    "flauncher": {
+      "pss_kb": 183146,
+      "warm_median_ms": 68.5,
+      "cold_ms": 4842
+    },
+    "decision": "Pure TV for RAM + cold start on 1.7GB m7332"
+  }
+}
