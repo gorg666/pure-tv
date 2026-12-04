@@ -102,6 +102,10 @@ class AdbClient:
       raise AdbError(f"device {self.target.serial} not ready (state={state!r})")
 
   def shell(self, command: str, *, timeout: int = DEFAULT_TIMEOUT) -> str:
+    # Import locally to avoid circular imports at module load.
+    from puretv.safety import assert_shell_safe
+
+    assert_shell_safe(command)
     proc = _run(self.adb, self._base("shell", command), timeout=timeout)
     return (proc.stdout or "").strip()
 

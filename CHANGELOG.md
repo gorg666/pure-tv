@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.2 — 2026-12-04
+
+**User Data Protection & Sony Compatibility**
+
+- Engine hard-blocks `pm clear` (data), uninstall, uninstall-system-updates, account commands via `AdbClient.shell`
+- Opt-in cache-only clear API with explicit consent; GMS/Play refused
+- Tests: `tests/test_safety.py`
+- Sony VH2 revalidated with visibility fixes from 0.3.1 (`install -r`)
+
 ## v0.3.1 — 2026-12-03
 
 **Critical hotfix — app visibility on Android 11**

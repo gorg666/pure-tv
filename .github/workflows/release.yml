@@ -33,17 +33,18 @@ jobs:
           body: |
             **Pure TV** — Less bloat. More speed.
 
-            ### v0.3.1
-            Critical Android 11 app-visibility hotfix (`<queries>` + QUERY_ALL_PACKAGES).
-            Restores YouTube / Twitch / sideloaded apps on HKC lakeside and similar API 30 sets.
+            ### v0.3.2 — User Data Protection & Sony Compatibility
+            - Engine blocks destructive `pm clear` / uninstall / account ops by default
+            - Cache-only clear requires explicit consent
+            - Launcher retains Android 11/12 package-visibility fixes from 0.3.1
+            - Sony BRAVIA VH2 revalidated (`install -r`)
 
             ### Artifacts
-            - `artifacts/pure-tv-launcher-0.3.1.apk`
+            - `artifacts/pure-tv-launcher-0.3.2.apk`
           files: |
-            artifacts/pure-tv-launcher-0.3.1.apk
-            artifacts/pure-tv-launcher-0.3.1.apk.sha256
+            artifacts/pure-tv-launcher-0.3.2.apk
+            artifacts/pure-tv-launcher-0.3.2.apk.sha256
             engine/dist/*
-            benchmarks/results/acceptance-0.3.0-dexp-lakeside.json
           fail_on_unmatched_files: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
